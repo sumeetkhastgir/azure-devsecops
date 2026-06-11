@@ -1,0 +1,12 @@
+resource "azurerm_network_interface" "NIC" {
+  for_each            = var.nics
+  name                = each.value.name
+  location            = each.value.location
+  resource_group_name = each.value.resource_group_name
+
+  ip_configuration {
+    name                          = each.value.ip_configuration[0].name
+    subnet_id                     = each.value.ip_configuration[0].subnet_id
+    private_ip_address_allocation = each.value.ip_configuration[0].private_ip_address_allocation
+  }
+}
